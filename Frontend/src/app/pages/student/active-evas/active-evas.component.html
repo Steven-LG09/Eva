@@ -1,0 +1,19 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+
+<h2 class="title animate__animated animate__fadeIn">Evaluaciones Activas</h2>
+
+
+<ul class="list">
+    <li *ngIf="cargando" class="loading">Cargando evaluaciones...</li>
+    <li *ngIf="error">{{ error }}</li>
+    <li *ngFor="let evaluation of evaluations">
+        <div class="evaluationBlock animate__animated animate__fadeInUp">
+            <p class="evaluationTitle">{{evaluation.titulo}}</p>
+            <div class="blockEva">
+                <button class="bMore animate__animated animate__pulse animate__infinite"
+                    (click)="empezarEvaluacion(evaluation.titulo)">Empezar</button>
+            </div>
+        </div>
+    </li>
+</ul>

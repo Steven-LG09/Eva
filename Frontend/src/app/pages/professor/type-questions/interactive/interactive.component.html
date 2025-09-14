@@ -1,0 +1,23 @@
+<form class="multipleSelection" #form="ngForm">
+
+    <label class="labelQuestion">Enunciado:</label>
+    <input type="text" [(ngModel)]="enunciado" name="enunciado" required class="questionText"
+        placeholder="Ejemplo: Señale las partes del corazón en la imagen" /><br>
+
+    <label class="labelQuestion">Seleccionar imagen:</label>
+    <input type="file" (change)="onFileSelected($event)" class="questionText2" /><br>
+
+    <div class="imagen-contenedor" #imagenContainer (click)="agregarZona($event)">
+        <img [src]="sanitizer.bypassSecurityTrustUrl(imagenFile)" alt="Imagen interactiva" />
+
+        <div class="zona" *ngFor="let zona of zonas; let i = index" cdkDrag (cdkDragEnded)="onDragEnded($event, i)"
+            [style.left.px]="zona.x" [style.top.px]="zona.y" [style.width.px]="zona.width"
+            [style.height.px]="zona.height">
+
+            <input [(ngModel)]="zona.nombre" placeholder="Nombre de zona" name="zonaName{{i}}" />
+            <button (click)="eliminarZona(i)">✕</button>
+            <div (mousedown)="iniciarResize($event, i)" class="zona-resize"></div>
+        </div>
+
+    </div>
+</form>

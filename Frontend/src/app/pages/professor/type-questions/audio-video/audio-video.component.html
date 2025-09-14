@@ -1,0 +1,14 @@
+<form class="multipleSelection" [formGroup]="youtubeForm">
+    <label class="labelQuestion">Enunciado:</label>
+    <input class="questionText" type="text" formControlName="enunciado"
+        placeholder="Ej: ¿Qué se observa en el video?"><br>
+
+    <label class="labelQuestion">Link de YouTube:</label>
+    <input class="questionText" type="text" formControlName="url" placeholder="Pega el link de YouTube"><br>
+
+    <!-- Vista previa del video -->
+    <div *ngIf="youtubeForm.value.url">
+        <iframe width="560" height="315" [src]="sanitizedUrl" frameborder="0" allowfullscreen>
+        </iframe>
+    </div>
+</form>

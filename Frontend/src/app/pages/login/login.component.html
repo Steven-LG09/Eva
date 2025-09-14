@@ -1,0 +1,23 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+<div class="blockLogin animate__animated animate__fadeIn">
+    <label for="user" class="loginText">Usuario</label><br>
+    <input class="inputLogin" #user type="text" id="user" name="user" placeholder="Ingrese Su Usuario"><br>
+
+    <label for="password" class="loginText">Contraseña</label><br>
+    <input class="inputLogin2" #password type="password" id="password" name="password"
+        placeholder="Ingrese Su Contraseña"><br><br>
+
+    <button class="bLogin animate__animated animate__pulse animate__infinite"
+        (click)="onLogin(user.value, password.value)">
+        Ingresar
+    </button><br>
+</div>
+
+<p *ngIf="loading" class="loadMessage animate__animated animate__flash">Loading...</p>
+
+<!-- Botón Crear
+<input class="boxCreate" type="number" [(ngModel)]="numUsers" placeholder="Número de Usuarios" required>
+<button class="createUserB" (click)="createUsers()" [disabled]="loading">
+    {{ loading ? 'Creando...' : 'Crear' }}
+</button>-->

@@ -1,0 +1,356 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+
+<div *ngIf="result">
+    <div class="blockEva animate__animated animate__fadeIn">
+        <div class="eva1">
+            <label class="evaText">Nombre de la Evaluación:</label>
+        </div>
+        <div class="eva2">
+            <p class="evaText2">{{ result.titulo }}</p>
+        </div>
+    </div>
+    <div class="blockEva animate__animated animate__fadeIn">
+        <div class="eva1">
+            <label class="evaText">Nombre del Estudiante:</label>
+        </div>
+        <div class="eva2">
+            <p class="evaText2">{{ result.nombre }}</p>
+        </div>
+    </div>
+    <div class="blockEva animate__animated animate__fadeIn">
+        <div class="eva1">
+            <label class="evaText">Tiempo utilizado:</label>
+        </div>
+        <div class="eva2">
+            <p class="evaText2">{{ tiempoDemorado }}</p>
+        </div>
+    </div>
+
+    <h2 class="questionsTitle animate__animated animate__fadeIn">Respuestas</h2>
+
+    <div *ngIf="calificaciones" class="grade animate__animated animate__fadeIn">
+        <p class="gradeText"><b>Nota Final:</b> {{ calificaciones.notaFinal }} / 5.00</p>
+        <p class="gradeText"><b>Preguntas Automaticas Correctas</b> {{ calificaciones.preguntasCorrectas }} / {{
+            calificaciones.totalPreguntas2 }}</p>
+    </div>
+
+    <div class="detailBlock animate__animated animate__fadeIn">
+        <h3 class="detailTitle">📋 Detalle por pregunta</h3>
+        <button class="detailsButton animate__animated animate__pulse animate__infinite" (click)="viewDetails()">{{
+            buttonDetails ? 'Ocultar Detalles' : 'Mostrar Detalles'
+            }}</button>
+    </div>
+
+    <div *ngIf="calificaciones?.manual" class="gradeText2 animate__animated animate__fadeIn">
+        ⚠️ Esta evaluación requiere calificación manual.
+    </div>
+
+    <table *ngIf="buttonDetails && calificaciones?.detalle?.length"
+        class="detalle-table animate__animated animate__fadeIn">
+        <thead>
+            <tr>
+                <th>Enunciado</th>
+                <th>Respuesta Correcta</th>
+                <th>Respuesta Estudiante</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let detalle of calificaciones.detalle; let i = index"
+                [ngClass]="{'manual-row': detalle.tipo === 'manual'}">
+                <td>{{ i + 1 }}. {{ detalle.enunciado }}</td>
+
+                <!-- ==================== Respuesta Correcta ==================== -->
+                <td>
+                    <!-- Caso manual -->
+                    <ng-container *ngIf="detalle.tipo === 'manual'; else noManualCorrecta">
+                        <span class="pendiente-text">Pendiente de calificación</span>
+                    </ng-container>
+
+                    <ng-template #noManualCorrecta>
+                        <!-- Caso completar-espacios -->
+                        <ng-container *ngIf="detalle.tipo === 'completar-espacios'; else noCompletar">
+                            <ul class="respuesta-lista">
+                                <li *ngFor="let item of detalle.detalle">
+                                    {{ item.input }} {{ item.respuestaCorrecta }}
+                                </li>
+                            </ul>
+                        </ng-container>
+
+                        <!-- Caso arrastrar-y-soltar -->
+                        <ng-template #noCompletar>
+                            <ng-container *ngIf="detalle.tipo === 'arrastrar-y-soltar'; else otroCorrecta">
+                                <ul class="respuesta-lista">
+                                    <li *ngFor="let item of detalle.detalle">
+                                        {{ item.respuestaCorrecta }}
+                                    </li>
+                                </ul>
+                            </ng-container>
+
+                            <!-- Otros casos: emparejamiento, imagen_interactiva, texto simple -->
+                            <ng-template #otroCorrecta>
+                                <!-- Emparejamiento -->
+                                <ng-container *ngIf="detalle.tipo === 'emparejamiento'; else imagenInteractivaCorrecta">
+                                    <ul class="respuesta-lista">
+                                        <li *ngFor="let par of detalle.respuestaCorrecta.split(', ')">
+                                            {{ par }}
+                                        </li>
+                                    </ul>
+                                </ng-container>
+
+                                <!-- Imagen interactiva -->
+                                <ng-template #imagenInteractivaCorrecta>
+                                    <ng-container *ngIf="detalle.tipo === 'imagen_interactiva'; else textCorrecta">
+                                        <ul class="respuesta-lista">
+                                            <li *ngFor="let zona of detalle.respuestaCorrecta">
+                                                {{ zona }}
+                                            </li>
+                                        </ul>
+                                    </ng-container>
+
+                                    <!-- Texto simple -->
+                                    <ng-template #textCorrecta>
+                                        {{ detalle.respuestaCorrecta }}
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </ng-template>
+                    </ng-template>
+                </td>
+
+                <!-- ==================== Respuesta Estudiante ==================== -->
+                <td>
+                    <!-- Caso manual -->
+                    <ng-container *ngIf="detalle.tipo === 'manual'; else noManualEstudiante">
+                        <span class="pendiente-text">Pendiente</span>
+                    </ng-container>
+
+                    <ng-template #noManualEstudiante>
+                        <!-- Caso completar-espacios -->
+                        <ng-container *ngIf="detalle.tipo === 'completar-espacios'; else noCompletarEstudiante">
+                            <ul class="respuesta-lista">
+                                <li *ngFor="let item of detalle.detalle">
+                                    {{ item.input }} {{ item.respuestaEstudiante }}
+                                    <span [ngClass]="{ 'correcto': item.esCorrecta, 'incorrecto': !item.esCorrecta }">
+                                        ({{ item.esCorrecta ? '✔' : '✘' }})
+                                    </span>
+                                </li>
+                            </ul>
+                        </ng-container>
+
+                        <!-- Caso arrastrar-y-soltar -->
+                        <ng-template #noCompletarEstudiante>
+                            <ng-container *ngIf="detalle.tipo === 'arrastrar-y-soltar'; else otroEstudiante">
+                                <ul class="respuesta-lista">
+                                    <li *ngFor="let item of detalle.detalle">
+                                        {{ item.respuestaEstudiante }}
+                                        <span
+                                            [ngClass]="{ 'correcto': item.esCorrecta, 'incorrecto': !item.esCorrecta }">
+                                            ({{ item.esCorrecta ? '✔' : '✘' }})
+                                        </span>
+                                    </li>
+                                </ul>
+                            </ng-container>
+
+                            <!-- Otros casos: emparejamiento, imagen_interactiva, texto simple -->
+                            <ng-template #otroEstudiante>
+                                <!-- Emparejamiento -->
+                                <ng-container
+                                    *ngIf="detalle.tipo === 'emparejamiento'; else imagenInteractivaEstudiante">
+                                    <ul class="respuesta-lista">
+                                        <li *ngFor="let par of detalle.respuestaEstudiante.split(', ')">
+                                            {{ par }}
+                                            <span
+                                                [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                                ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </ng-container>
+
+                                <!-- Imagen interactiva -->
+                                <ng-template #imagenInteractivaEstudiante>
+                                    <ng-container *ngIf="detalle.tipo === 'imagen_interactiva'; else textEstudiante">
+                                        <ul class="respuesta-lista">
+                                            <li *ngFor="let zona of detalle.respuestaEstudiante">
+                                                {{ zona }}
+                                                <span
+                                                    [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                                    ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </ng-container>
+
+                                    <!-- Texto simple -->
+                                    <ng-template #textEstudiante>
+                                        {{ detalle.respuestaEstudiante }}
+                                        <span *ngIf="detalle.esCorrecta !== undefined"
+                                            [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                            ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                        </span>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </ng-template>
+                    </ng-template>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <div *ngFor="let pregunta of result.preguntas; let i = index"
+        class="createdBlock animate__animated animate__fadeIn">
+        <!-- Solo mostramos si es selección múltiple -->
+        <ng-container *ngIf="pregunta.tipo === 'seleccion-multiple'">
+            <!-- Enunciado -->
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <!-- Opciones -->
+            <ol type="a">
+                <li *ngFor="let opcion of pregunta.opciones; let j = index"
+                    [ngClass]="{'seleccionada': pregunta.respuesta.index === j}">
+                    {{ opcion.texto }}
+                    <span *ngIf="pregunta.respuesta.index === j"> 👈🏼</span>
+                </li>
+            </ol>
+        </ng-container>
+
+        <!-- Solo mostramos si es respuesta corta -->
+        <ng-container *ngIf="pregunta.tipo === 'respuesta-corta'">
+            <!-- Enunciado -->
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <!-- Respuesta escrita -->
+            <div class="respuesta-corta">
+                <strong>Respuesta:</strong> {{ pregunta.respuesta }}
+            </div>
+        </ng-container>
+
+        <!-- Solo mostramos si es arrastar y soltar -->
+        <ng-container *ngIf="pregunta.tipo === 'arrastrar-y-soltar'">
+            <!-- Enunciado -->
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <div class="drag-drop-container">
+                <!-- Categorías con items asignados -->
+                <div class="categories">
+                    <div *ngFor="let categoria of pregunta.categorias" class="drop-zone">
+                        <span class="categoria-label">{{ categoria.texto }}</span>
+
+                        <!-- Items asignados -->
+                        <div class="dropped-items">
+                            <div *ngFor="let item of categoria.items" class="draggable-item">
+                                {{ item.texto }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items sin asignar -->
+            <div *ngIf="pregunta.items?.length > 0" class="items">
+                <h4>Items sin clasificar</h4>
+                <div *ngFor="let item of pregunta.items" class="draggable-item">
+                    {{ item.texto }}
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Solo mostramos si es completar espacios -->
+        <ng-container *ngIf="pregunta.tipo === 'completar-espacios'">
+            <!-- Enunciado -->
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <!-- Construcción del texto con respuestas -->
+            <p>
+                <ng-container *ngFor="let parte of pregunta.partes; let j = index">
+                    <!-- Texto fijo -->
+                    <ng-container *ngIf="parte.tipo === 'texto'">
+                        {{ parte.valor }}
+                    </ng-container>
+
+                    <!-- Espacio completado -->
+                    <ng-container *ngIf="parte.tipo === 'input'">
+                        <span class="respuesta-completar">
+                            {{ pregunta.respuestas[ getInputIndex(pregunta.partes, j) ] || '_____' }}
+                        </span>
+                    </ng-container>
+                </ng-container>
+            </p>
+        </ng-container>
+
+        <!-- Solo mostramos si es emparejamiento -->
+        <ng-container *ngIf="pregunta.tipo === 'emparejamiento'">
+            <!-- Enunciado -->
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+            <h4>Emparejamientos realizados:</h4>
+
+            <!-- Mostrar todas las conexiones guardadas -->
+            <div class="respuestas">
+                <p *ngFor="let conexion of pregunta.conexiones">
+                    {{ conexion.izquierda }} ➝ {{ conexion.derecha }}
+                </p>
+            </div>
+        </ng-container>
+
+        <!-- Solo mostramos si es canva -->
+        <ng-container *ngIf="pregunta.tipo === 'canva'">
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <!-- Mostrar la imagen dibujada -->
+            <div class="canvaBlock">
+                <img [src]="pregunta.dibujo" alt="Dibujo del estudiante" class="canvaResult">
+            </div>
+        </ng-container>
+
+        <!-- Solo mostramos si es imagen interactiva -->
+        <ng-container *ngIf="pregunta.tipo === 'imagen_interactiva'">
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <div class="imagen-wrapper">
+                <!-- Imagen base -->
+                <img [src]="pregunta.imagenUrl" alt="Imagen interactiva" class="imagen-base">
+
+                <!-- Zonas respondidas -->
+                <div class="zona" *ngFor="let zona of pregunta.zonas" [style.left.px]="zona.x" [style.top.px]="zona.y"
+                    [style.width.px]="zona.width" [style.height.px]="zona.height">
+                    <span>{{ zona.nombre }}</span>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Solo mostramos si es audio y video -->
+        <ng-container *ngIf="pregunta.tipo === 'audio-video'">
+            <p><strong>{{ i + 1 }}. {{ pregunta.enunciado }}</strong></p>
+
+            <!-- Reproductor de YouTube -->
+            <div *ngIf="pregunta.url" class="video-container">
+                <iframe width="560" height="315" [src]="'https://www.youtube.com/embed/' + pregunta.url | safeUrl"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Respuesta -->
+            <div class="respuesta-video">
+                <p><strong>Respuesta del estudiante:</strong></p>
+                <p>{{ pregunta.respuesta }}</p>
+            </div>
+        </ng-container>
+    </div>
+
+    <div class="buttonBlock">
+        <button class="endButton animate__animated animate__pulse animate__infinite"
+            (click)="finalizar()">Finalizar</button>
+    </div>
+
+</div>
+
+<footer></footer>
+
+<button class="floating-btn" routerLink="/results">
+    ⬅
+</button>

@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+.labelQuestion {
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    font-size: 20px;
+}
+
+.multipleSelection {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.questionText {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 50%;
+    height: 17px;
+    font-size: 17px;
+    margin: 10px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.questionText2 {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 50%;
+    height: 25px;
+    font-size: 17px;
+    margin: 10px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}

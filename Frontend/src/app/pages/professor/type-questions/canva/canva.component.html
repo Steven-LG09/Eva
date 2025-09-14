@@ -1,0 +1,36 @@
+<div class="multipleSelection">
+    <label class="labelQuestion">Enunciado:</label>
+    <input type="text" [(ngModel)]="enunciado" placeholder="Ej: Dibuja un triángulo" class="questionText">
+
+    <h3>{{ enunciado }}</h3>
+
+    <div class="toolbar">
+        <button (click)="setTool('pencil')" class="botonCanva">✏️ Lápiz</button>
+        <button (click)="setTool('eraser')" class="botonCanva">🧽 Borrador</button>
+        <button (click)="setTool('rectangle')" class="botonCanva">▭ Rectángulo</button>
+        <button (click)="setTool('circle')" class="botonCanva">⚪ Círculo</button>
+        <button (click)="setTool('line')" class="botonCanva">〰️ Línea</button>
+        <button (click)="setTool('triangle')" class="botonCanva">🔺 Triángulo</button>
+        <button (click)="setTool('arrow')" class="botonCanva">➡️ Flecha</button>
+        <button (click)="setTool('ellipse')" class="botonCanva">🟠 Elipse</button>
+        <button (click)="setTool('pentagon')" class="botonCanva">⬟ Pentágono</button>
+
+
+        <label>
+            Color:
+            <input type="color" [(ngModel)]="strokeColor">
+        </label>
+
+        <label>
+            Grosor:
+            <input type="range" min="1" max="20" [(ngModel)]="lineWidth">
+        </label>
+
+        <label>
+            Relleno:
+            <input type="checkbox" [(ngModel)]="fillShape">
+        </label>
+    </div>
+    <canvas #canvas width="600" height="500" class="canvaDraw"></canvas><br>
+
+</div>

@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+.logo {
+    width: 400px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+    border-radius: 15px;
+}
+
+.mainHeader {
+    margin-top: 50px;
+    display: flex;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+    padding-bottom: 5px;
+    padding-left: 2px;
+    padding-right: 2px;
+    align-items: center;
+    height: 40px;
+}
+
+.blockHeader1 {
+    width: 20%;
+    margin-left: 20px;
+}
+
+.blockHeader2 {
+    width: 60%;
+    text-align: center;
+}
+
+.blockHeader3 {
+    width: 20%;
+}
+
+.buttonReport {
+    width: 90%;
+    height: 35px;
+    border-radius: 10px;
+    border-width: 2px;
+    color: white;
+    font-family: 'Questrial', sans-serif;
+    border: 1.5px solid #457F6E;
+    background-color: #457F6E;
+    font-size: 16px;
+    cursor: grabbing;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.buttonReport:hover {
+    background-color: white;
+    color: #457F6E;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.search,
+.filter {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 90%;
+    height: 35px;
+    font-size: 17px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.resultsList {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.resultBlock {
+    margin-right: 15px;
+    margin-bottom: 15px;
+    background-color: #457F6E;
+    width: 400px;
+    height: 110px;
+    border-radius: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.resultBlock:hover {
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.name{
+    color: white;
+    margin-left: 10px;
+    font-size: 20px;
+    text-shadow: 3px 3px 5px #2F5D50;
+}
+
+.titlePrint {
+    color: white;
+    margin-left: 2%;
+    font-size: 25px;
+    text-shadow: 3px 3px 5px #2F5D50;
+}
+
+.buttonBlock {
+    text-align: right;
+    margin-right: 15px;
+}
+
+.buttonResult {
+    width: 40%;
+    height: 35px;
+    border-radius: 10px;
+    border-width: 2px;
+    color: #457F6E;
+    border: 1.5px solid white;
+    background-color: white;
+    font-family: 'Questrial', sans-serif;
+    font-size: 16px;
+    cursor: grabbing;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.buttonResult:hover {
+    background-color: #457F6E;
+    color: white;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.floating-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: #457F6E;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+    z-index: 1000;
+}
+
+.floating-btn:hover {
+    background-color: white;
+    color: #457F6E;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.list {
+    list-style-type: none;
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.loading {
+    font-size: 20px;
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    text-align: center;
+}
+
+.report {
+    display: none;
+}
+
+.detalle-table {
+    width: 95%;
+    margin: 2%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-family: 'Questrial', sans-serif;
+    font-size: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.detalle-table th,
+.detalle-table td {
+    border: 1px solid #f9f9f9;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.detalle-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+
+.detailTitle {
+    height: 25px;
+}
+
+.respuesta-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.respuesta-lista li {
+    margin-bottom: 4px;
+    padding: 2px 6px;
+    background: #f7f7f7;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.correcto {
+    color: green;
+    font-weight: bold;
+}
+
+.incorrecto {
+    color: red;
+    font-weight: bold;
+}
+
+@media (max-width: 767px) {
+    .logo {
+        width: 70%;
+    }
+
+    .mainHeader {
+        margin-top: 30px;
+        flex-wrap: wrap;
+        height: 160px;
+    }
+
+    .blockHeader1 {
+        width: 100%;
+    }
+
+    .blockHeader2 {
+        width: 100%;
+    }
+
+    .blockHeader3 {
+        margin-left: 20px;
+        width: 100%;
+    }
+
+    .resultsList {
+        margin-left: 10px;
+    }
+
+    .name {
+        font-size: 17px;
+    }
+}

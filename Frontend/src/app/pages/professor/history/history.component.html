@@ -1,0 +1,199 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+<div class="mainHeader animate__animated animate__fadeIn" *ngIf="printBlock">
+    <div class="blockHeader1">
+        <input type="text" class="search" placeholder="🔎 Buscar estudiante" [(ngModel)]="searchTerm"
+            (input)="filtrarPorGrupo()">
+    </div>
+    <div class="blockHeader2">
+        <select class="filter" [(ngModel)]="selectedGroup" (change)="filtrarPorGrupo()">
+            <option *ngFor="let grupo of grupos" [value]="grupo">{{ grupo }}</option>
+        </select>
+    </div>
+    <div class="blockHeader3">
+        <button class="buttonReport animate__animated animate__pulse animate__infinite"
+            (click)="generarReporte()">Generar Reporte</button>
+    </div>
+</div>
+
+
+<div id="reporteTabla" *ngIf="mostrarReporte">
+    <div *ngFor="let calificacion of calificaciones">
+        <h2 class="titlePrint">{{ calificacion.estudiante }}</h2>
+        <table *ngIf="calificacion?.detalle?.length" class="detalle-table">
+            <thead>
+                <tr>
+                    <th>Enunciado</th>
+                    <th>Respuesta Correcta</th>
+                    <th>Respuesta Estudiante</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let detalle of calificacion.detalle; let i = index"
+                    [ngClass]="{'manual-row': detalle.tipo === 'manual'}">
+                    <td>{{ i + 1 }}. {{ detalle.enunciado }}</td>
+
+                    <!-- ==================== Respuesta Correcta ==================== -->
+                    <td>
+                        <!-- Caso manual -->
+                        <ng-container *ngIf="detalle.tipo === 'manual'; else noManualCorrecta">
+                            <span class="pendiente-text">Calificado</span>
+                        </ng-container>
+
+                        <ng-template #noManualCorrecta>
+                            <!-- Caso completar-espacios -->
+                            <ng-container *ngIf="detalle.tipo === 'completar-espacios'; else noCompletar">
+                                <ul class="respuesta-lista">
+                                    <li *ngFor="let item of detalle.detalle">
+                                        {{ item.input }} {{ item.respuestaCorrecta }}
+                                    </li>
+                                </ul>
+                            </ng-container>
+
+                            <!-- Caso arrastrar-y-soltar -->
+                            <ng-template #noCompletar>
+                                <ng-container *ngIf="detalle.tipo === 'arrastrar-y-soltar'; else otroCorrecta">
+                                    <ul class="respuesta-lista">
+                                        <li *ngFor="let item of detalle.detalle">
+                                            {{ item.respuestaCorrecta }}
+                                        </li>
+                                    </ul>
+                                </ng-container>
+
+                                <!-- Otros casos: emparejamiento, imagen_interactiva, texto simple -->
+                                <ng-template #otroCorrecta>
+                                    <!-- Emparejamiento -->
+                                    <ng-container
+                                        *ngIf="detalle.tipo === 'emparejamiento'; else imagenInteractivaCorrecta">
+                                        <ul class="respuesta-lista">
+                                            <li *ngFor="let par of detalle.respuestaCorrecta.split(', ')">
+                                                {{ par }}
+                                            </li>
+                                        </ul>
+                                    </ng-container>
+
+                                    <!-- Imagen interactiva -->
+                                    <ng-template #imagenInteractivaCorrecta>
+                                        <ng-container *ngIf="detalle.tipo === 'imagen_interactiva'; else textCorrecta">
+                                            <ul class="respuesta-lista">
+                                                <li *ngFor="let zona of detalle.respuestaCorrecta">
+                                                    {{ zona }}
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+
+                                        <!-- Texto simple -->
+                                        <ng-template #textCorrecta>
+                                            {{ detalle.respuestaCorrecta }}
+                                        </ng-template>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </ng-template>
+                    </td>
+
+                    <!-- ==================== Respuesta Estudiante ==================== -->
+                    <td>
+                        <!-- Caso manual -->
+                        <ng-container *ngIf="detalle.tipo === 'manual'; else noManualEstudiante">
+                            <span class="pendiente-text">Calificado</span>
+                        </ng-container>
+
+                        <ng-template #noManualEstudiante>
+                            <!-- Caso completar-espacios -->
+                            <ng-container *ngIf="detalle.tipo === 'completar-espacios'; else noCompletarEstudiante">
+                                <ul class="respuesta-lista">
+                                    <li *ngFor="let item of detalle.detalle">
+                                        {{ item.input }} {{ item.respuestaEstudiante }}
+                                        <span
+                                            [ngClass]="{ 'correcto': item.esCorrecta, 'incorrecto': !item.esCorrecta }">
+                                            ({{ item.esCorrecta ? '✔' : '✘' }})
+                                        </span>
+                                    </li>
+                                </ul>
+                            </ng-container>
+
+                            <!-- Caso arrastrar-y-soltar -->
+                            <ng-template #noCompletarEstudiante>
+                                <ng-container *ngIf="detalle.tipo === 'arrastrar-y-soltar'; else otroEstudiante">
+                                    <ul class="respuesta-lista">
+                                        <li *ngFor="let item of detalle.detalle">
+                                            {{ item.respuestaEstudiante }}
+                                            <span
+                                                [ngClass]="{ 'correcto': item.esCorrecta, 'incorrecto': !item.esCorrecta }">
+                                                ({{ item.esCorrecta ? '✔' : '✘' }})
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </ng-container>
+
+                                <!-- Otros casos: emparejamiento, imagen_interactiva, texto simple -->
+                                <ng-template #otroEstudiante>
+                                    <!-- Emparejamiento -->
+                                    <ng-container
+                                        *ngIf="detalle.tipo === 'emparejamiento'; else imagenInteractivaEstudiante">
+                                        <ul class="respuesta-lista">
+                                            <li *ngFor="let par of detalle.respuestaEstudiante.split(', ')">
+                                                {{ par }}
+                                                <span
+                                                    [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                                    ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </ng-container>
+
+                                    <!-- Imagen interactiva -->
+                                    <ng-template #imagenInteractivaEstudiante>
+                                        <ng-container
+                                            *ngIf="detalle.tipo === 'imagen_interactiva'; else textEstudiante">
+                                            <ul class="respuesta-lista">
+                                                <li *ngFor="let zona of detalle.respuestaEstudiante">
+                                                    {{ zona }}
+                                                    <span
+                                                        [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                                        ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+
+                                        <!-- Texto simple -->
+                                        <ng-template #textEstudiante>
+                                            {{ detalle.respuestaEstudiante }}
+                                            <span *ngIf="detalle.esCorrecta !== undefined"
+                                                [ngClass]="{ 'correcto': detalle.esCorrecta, 'incorrecto': !detalle.esCorrecta }">
+                                                ({{ detalle.esCorrecta ? '✔' : '✘' }})
+                                            </span>
+                                        </ng-template>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </ng-template>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<ul class="list" *ngIf="printBlock">
+    <li *ngIf="cargando" class="loading">Cargando resultados...</li>
+    <li *ngIf="error">{{ error }}</li>
+    <li *ngFor="let result of filteredResults">
+        <div class="resultsList animate__animated animate__fadeInUp">
+            <div class="resultBlock">
+                <p class="name">{{result.nombre}}</p>
+                <div class="buttonBlock">
+                    <button class="buttonResult animate__animated animate__pulse animate__infinite"
+                        [routerLink]="['/infoHis', result.nombre]">Ver
+                        Más</button>
+                </div>
+            </div>
+        </div>
+    </li>
+</ul>
+
+<button class="floating-btn" routerLink="/main" *ngIf="printBlock">
+    ⬅
+</button>

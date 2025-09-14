@@ -1,0 +1,32 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+<div class="mainHeader animate__animated animate__fadeIn">
+    <div class="blockHeader1">
+        <input type="text" class="search" placeholder="🔎 Buscar estudiante" [(ngModel)]="searchTerm"
+            (input)="filtrarPorGrupo()">
+    </div>
+    <div class="blockHeader2">
+        <select class="filter" [(ngModel)]="selectedGroup" (change)="filtrarPorGrupo()">
+            <option *ngFor="let grupo of grupos" [value]="grupo">{{ grupo }}</option>
+        </select>
+    </div>
+</div>
+
+<ul class="list">
+    <li *ngIf="cargando" class="loading">Cargando resultados...</li>
+    <li *ngIf="error">{{ error }}</li>
+    <li *ngFor="let result of filteredResults">
+        <div class="resultBlock animate__animated animate__fadeInUp">
+            <p class="name">{{result.nombre}}</p>
+            <div class="buttonBlock">
+                <button class="buttonResult animate__animated animate__pulse animate__infinite"
+                    [routerLink]="['/infoRes', result.nombre]">Ver
+                    Más</button>
+            </div>
+        </div>
+    </li>
+</ul>
+
+<button class="floating-btn" routerLink="/main">
+    ⬅
+</button>

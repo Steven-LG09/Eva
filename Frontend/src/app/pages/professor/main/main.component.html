@@ -1,0 +1,34 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+<div class="mainHeader animate__animated animate__fadeIn">
+    <div class="blockHeader">
+        <button class="bMain " routerLink="/results">Resultados</button>
+    </div>
+    <div class="blockHeader">
+        <button class="bMain " routerLink="/create">Crear Evaluación</button>
+    </div>
+    <div class="blockHeader">
+        <button class="bMain " routerLink="/history">Historial</button>
+    </div>
+</div>
+
+<h2 class="title animate__animated animate__fadeIn">Evaluaciones Creadas</h2>
+
+<ul class="list">
+    <li *ngIf="cargando" class="loading">Cargando evaluaciones...</li>
+    <li *ngIf="error">{{ error }}</li>
+    <li *ngFor="let evaluation of evaluations">
+        <div class="evaluationBlock animate__animated animate__zoomIn">
+            <p class="evaluationTitle">{{evaluation.titulo}}</p>
+            <p class="state">Estado:</p>
+            <p class="evaluationState">{{evaluation.estado}}</p>
+            <div class="blockEva">
+                <button class="bMore animate__animated animate__pulse animate__infinite"
+                    [routerLink]="['/infoEva', evaluation.titulo]">Ver
+                    Más</button>
+            </div>
+        </div>
+    </li>
+</ul>
+
+<footer></footer>

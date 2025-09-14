@@ -1,0 +1,30 @@
+<form class="multipleSelection" [formGroup]="form">
+    <label class="labelQuestion">Enunciado:</label>
+    <input type="text" formControlName="enunciado" placeholder="Escribe la pregunta" class="questionText2"><br>
+    <label class="labelQuestion">Texto con espacios en blanco (usa [respuesta] para marcar):</label><br>
+    <textarea class="questionText" formControlName="textoCompleto"></textarea>
+    <br>
+    <button class="addOption" type="button" (click)="generarVistaPrevia()">Vista previa</button>
+</form>
+
+<hr />
+
+<div *ngIf="vistaPrevia">
+    <h4 class="viewTitle">Vista previa:</h4>
+
+    <!-- Vista con el texto original y espacios -->
+    <p class="viewText">
+        <ng-container *ngFor="let parte of vistaPrevia.partes; let i = index">
+            {{ parte }}
+            <input class="inputView" *ngIf="i < vistaPrevia.respuestas.length" type="text"
+                placeholder="Respuesta {{ i + 1 }}">
+        </ng-container>
+    </p>
+
+    <!-- Lista de respuestas extraídas de los corchetes -->
+    <ol>
+        <li *ngFor="let resp of vistaPrevia.respuestas;">
+            {{ resp }}
+        </li>
+    </ol>
+</div>

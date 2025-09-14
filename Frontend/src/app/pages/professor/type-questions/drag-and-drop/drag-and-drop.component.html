@@ -1,0 +1,29 @@
+<form class="multipleSelection" [formGroup]="dragForm">
+    <label class="labelQuestion">Enunciado:</label>
+    <input class="questionText" type="text" formControlName="enunciado" placeholder="Ej: Clasifica los siguientes elementos.">
+
+    <!-- Categorías -->
+    <div formArrayName="categorias">
+        <div *ngFor="let cat of categorias.controls; let i = index" [formGroupName]="i">
+            <label class="labelQuestion">Categoría {{ i + 1 }}:</label>
+            <input class="questionText" type="text" formControlName="nombre" placeholder="Nombre de la categoría">
+            <button class="buttonDelete" type="button" (click)="eliminarCategoria(i)">❌</button>
+        </div>
+    </div>
+    <button class="addOption" type="button" (click)="agregarCategoria()">Agregar categoría</button>
+
+    <!-- Ítems -->
+    <div formArrayName="items">
+        <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+            <label class="labelQuestion">Ítem {{ i + 1 }}:</label>
+            <input class="questionText2" type="text" formControlName="texto" placeholder="Ej: Manzana">
+            <select class="selectEva" formControlName="categoriaCorrecta">
+                <option *ngFor="let cat of categorias.controls; let j = index" [value]="j">
+                    Categoría {{ j + 1 }}
+                </option>
+            </select>
+            <button class="buttonDelete" type="button" (click)="eliminarItem(i)">❌</button>
+        </div>
+    </div>
+    <button class="addOption" type="button" (click)="agregarItem()">Agregar ítem</button>
+</form>

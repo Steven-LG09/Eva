@@ -1,0 +1,137 @@
+/* Contenedor principal de la imagen */
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+.imagen-contenedor {
+    position: relative;
+    display: inline-block;
+}
+
+/* Imagen base */
+.imagen-contenedor img {
+    max-width: 600px;
+    /* ancho máximo controlado */
+    width: 100%;
+    /* ocupa todo el espacio posible hasta 600px */
+    height: auto;
+    /* mantiene la proporción */
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: block;
+    margin: auto;
+}
+
+/* Zona interactiva */
+.zona {
+    position: absolute;
+    border: 2px solid #d82525;
+    /* rojo claro */
+    background-color: rgba(248, 113, 113, 0.4);
+    /* rojo claro con opacidad */
+    box-sizing: border-box;
+    padding: 2px;
+    width: 10%;
+    cursor: move;
+}
+
+/* Input dentro de cada zona */
+.zona input {
+    font-size: 12px;
+    padding: 2px 4px;
+    width: 100%;
+    background-color: white;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+/* Botón de eliminar zona */
+.zona button {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #dc2626;
+    /* rojo oscuro */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cuadro de redimensionamiento (esquina inferior derecha) */
+.zona-resize {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #3b82f6;
+    /* azul */
+    bottom: 0;
+    right: 0;
+    cursor: se-resize;
+    border-radius: 2px;
+}
+
+.labelQuestion {
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    font-size: 20px;
+}
+
+.multipleSelection {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.questionText {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 50%;
+    height: 17px;
+    font-size: 17px;
+    margin: 10px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.questionText2 {
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 20%;
+    height: 26px;
+    font-size: 17px;
+    margin: 10px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+@media (max-width: 767px) {
+    .labelQuestion {
+        font-size: 17px;
+    }
+
+    .questionText2 {
+        width: 45%;
+    }
+
+    .imagen-contenedor img {
+        max-width: 300px;
+
+    }
+}

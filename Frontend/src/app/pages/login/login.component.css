@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+.logo {
+    width: 400px;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+    border-radius: 15px;
+}
+
+.blockLogin {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 55%;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.loginText {
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    font-size: 17px;
+}
+
+.inputLogin {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 40%;
+    height: 35px;
+    font-size: 17px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.inputLogin2 {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 30%;
+    height: 35px;
+    font-size: 17px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.bLogin {
+    width: 15%;
+    height: 35px;
+    border-radius: 10px;
+    border-width: 2px;
+    font-family: 'Questrial', sans-serif;
+    color: white;
+    border: 1.5px solid #457F6E;
+    background-color: #457F6E;
+    font-size: 16px;
+    cursor: grabbing;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.bLogin2 {
+    margin-top: 20px;
+    width: 15%;
+    height: 35px;
+    border-radius: 10px;
+    border-width: 2px;
+    color: #7CA982;
+    border: 1.5px solid #7CA982;
+    background-color: #7CA982;
+    font-size: 16px;
+    cursor: grabbing;
+}
+
+.bLogin:hover,
+.bLogin2:hover {
+    background-color: white;
+    color: #457F6E;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.loadMessage {
+    color: rgb(54, 51, 51);
+    text-shadow: 3px 3px 5px #5F8B4C;
+    font-size: 17px;
+    text-align: center;
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    .blockLogin {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .logo {
+        width: 70%;
+    }
+
+    .blockLogin {
+        width: 100%;
+    }
+
+    .bLogin {
+        width: 25%;
+    }
+
+    .inputLogin {
+        width: 50%;
+    }
+
+    .inputLogin2 {
+        width: 40%;
+    }
+}

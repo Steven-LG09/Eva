@@ -1,0 +1,265 @@
+<img src="Eva3n.png" alt="Descripción de la imagen" class="logo animate__animated animate__fadeIn">
+<br>
+
+<div *ngIf="evaluacion">
+    <h2 class="questionsTitle animate__animated animate__fadeIn" #titleName>{{ evaluacion.titulo }}</h2>
+
+    <div class="blockEva animate__animated animate__fadeIn">
+        <div class="eva1">
+            <label class="evaText">Nombre Completo: *</label>
+        </div>
+        <div class="eva2">
+            <input type="text" class="inputEva" placeholder="Ingrese Su nombre completo" required>
+        </div>
+    </div>
+
+    <div class="blockEva animate__animated animate__fadeIn">
+        <div class="eva1">
+            <label class="evaText">Grupo: *</label>
+        </div>
+        <div class="eva2">
+            <select class="selectEva">
+                <option value="" selected disabled>-- Seleccione un Grupo --</option>
+                <optgroup label="Sextos">
+                    <option>6-A</option>
+                    <option>6-B</option>
+                    <option>6-C</option>
+                    <option>6-D</option>
+                    <option>6-E</option>
+                    <option>6-F</option>
+                </optgroup>
+
+                <optgroup label="Septimos">
+                    <option>7-A</option>
+                    <option>7-B</option>
+                    <option>7-C</option>
+                    <option>7-D</option>
+                    <option>7-E</option>
+                    <option>7-F</option>
+                </optgroup>
+
+                <optgroup label="Octavos">
+                    <option>8-A</option>
+                    <option>8-B</option>
+                    <option>8-C</option>
+                    <option>8-D</option>
+                    <option>8-E</option>
+                    <option>8-F</option>
+                </optgroup>
+
+                <optgroup label="Novenos">
+                    <option>9-A</option>
+                    <option>9-B</option>
+                    <option>9-C</option>
+                    <option>9-D</option>
+                    <option>9-E</option>
+                    <option>9-F</option>
+                </optgroup>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="questionsTitle2 animate__animated animate__fadeIn">Preguntas</h2>
+
+    <div *ngFor="let pregunta of evaluacion.preguntas; let i = index" class="createdBlock">
+
+        <!-- Selección múltiple -->
+        <ng-container *ngIf="pregunta.tipo === 'seleccion-multiple' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <ol type="a">
+                <li *ngFor="let opcion of $any(pregunta.contenido).opciones; let j = index">
+                    <label>
+                        <input type="radio" name="pregunta-{{ i }}" [value]="j" />
+                        {{ opcion.texto }}
+                    </label>
+                </li>
+            </ol>
+        </ng-container>
+
+        <!-- Respuesta corta -->
+        <ng-container *ngIf="pregunta.tipo === 'respuesta-corta' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <textarea type="text" placeholder="Escribe tu respuesta aquí"
+                class="questionText"></textarea>
+        </ng-container>
+
+        <!-- Arrastrar y soltar -->
+        <ng-container *ngIf="pregunta.tipo === 'arrastrar-y-soltar' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <div class="drag-drop-container">
+                <!-- Categorías (zonas de destino) -->
+                <div class="categories">
+                    <div *ngFor="let categoria of $any(pregunta.contenido).categorias" class="drop-zone"
+                        (drop)="onDrop($event, categoria, pregunta)" (dragover)="onDragOver($event)">
+                        <span class="categoria-label">{{ categoria.texto }}</span>
+
+                        <!-- Items asignados a esta categoría -->
+                        <div class="dropped-items">
+                            <div *ngFor="let item of categoria.items" class="draggable-item">
+                                {{ item.texto }}
+                                <div class="buttonBack">
+                                    <button (click)="removeItemFromCategory(item, categoria, pregunta)" class="btnBack">
+                                        ↩
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Items sin asignar -->
+            <div class="items">
+                <h4>Items disponibles</h4>
+                <div *ngFor="let item of $any(pregunta.contenido).items" class="draggable-item" draggable="true"
+                    (dragstart)="onDragStart($event, item)">
+                    {{ item.texto }}
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Completar espacios -->
+        <ng-container *ngIf="pregunta.tipo === 'completar-espacios' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <p>
+                <ng-container *ngFor="let parte of pregunta.partes; let j = index">
+                    <ng-container *ngIf="parte.tipo === 'texto'">
+                        {{ parte.valor }}
+                    </ng-container>
+
+                    <ng-container *ngIf="parte.tipo === 'input'">
+                        <input type="text" class="questionText2" #inputRef />
+                    </ng-container>
+                </ng-container>
+            </p>
+        </ng-container>
+
+        <!-- Emparejamiento -->
+        <ng-container *ngIf="pregunta.tipo === 'emparejamiento' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+            <h4>Seleccione el elemento de la izquierda y después el elemento de la derecha para conectarlos</h4>
+
+            <div class="emparejamiento">
+                <!-- Lado A -->
+                <div class="lado">
+                    <div *ngFor="let par of $any(pregunta.contenido).pares; let j = index" class="item"
+                        [attr.data-id]="'A-' + i + '-' + j" (click)="seleccionar('A', par.izquierda, i, j)">
+                        {{ par.izquierda }}
+                    </div>
+                </div>
+
+                <!-- Lado B (desordenado) -->
+                <div class="lado">
+                    <div *ngFor="let par of pregunta.paresDesordenados; let j = index" class="item"
+                        [attr.data-id]="'B-' + i + '-' + j" (click)="seleccionar('B', par.derecha, i, j)">
+                        {{ par.derecha }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mostrar conexiones hechas -->
+            <div class="respuestas">
+                <p *ngFor="let conexion of respuestas[i]">
+                    {{ conexion.izquierda }} ➝ {{ conexion.derecha }}
+                </p>
+            </div>
+            <div class="blockRe">
+                <button (click)="reiniciarConexiones(i)" class="btnReiniciar">
+                    Reiniciar conexiones
+                </button>
+            </div>
+
+        </ng-container>
+
+        <!-- Canva -->
+        <ng-container *ngIf="pregunta.tipo === 'canva' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <div class="toolbar">
+                <button (click)="setTool('pencil')" class="botonCanva">✏️ Lápiz</button>
+                <button (click)="setTool('eraser')" class="botonCanva">🧽 Borrador</button>
+                <button (click)="setTool('rectangle')" class="botonCanva">▭ Rectángulo</button>
+                <button (click)="setTool('circle')" class="botonCanva">⚪ Círculo</button>
+                <button (click)="setTool('line')" class="botonCanva">〰️ Línea</button>
+                <button (click)="setTool('triangle')" class="botonCanva">🔺 Triángulo</button>
+                <button (click)="setTool('arrow')" class="botonCanva">➡️ Flecha</button>
+                <button (click)="setTool('ellipse')" class="botonCanva">🟠 Elipse</button>
+                <button (click)="setTool('pentagon')" class="botonCanva">⬟ Pentágono</button>
+
+
+                <label>
+                    Color:
+                    <input type="color" [(ngModel)]="strokeColor">
+                </label>
+
+                <label>
+                    Grosor:
+                    <input type="range" min="1" max="20" [(ngModel)]="lineWidth">
+                </label>
+
+                <label>
+                    Relleno:
+                    <input type="checkbox" [(ngModel)]="fillShape">
+                </label>
+            </div>
+            <div class="canvaBlock">
+                <canvas #canvas [id]="'canvas-' + pregunta.id" width="600" height="500" class="canvaDraw"></canvas>
+                <br>
+            </div>
+        </ng-container>
+
+        <!-- Imagen Interactiva -->
+        <ng-container *ngIf="pregunta.tipo === 'imagen_interactiva' && pregunta.contenido">
+            <p><strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong></p>
+
+            <div class="imagen-wrapper" #imagenContainer (click)="agregarZona($event)">
+                <img [src]="$any(pregunta.contenido).imagenFile" alt="Imagen interactiva" class="imagen-base">
+
+                <!-- puntos interactivos -->
+                <div class="zona" *ngFor="let zona of zonas; let i = index" cdkDrag
+                    (cdkDragEnded)="onDragEnded($event, i)" [style.left.px]="zona.x" [style.top.px]="zona.y"
+                    [style.width.px]="zona.width" [style.height.px]="zona.height">
+
+                    <input  placeholder="Nombre de zona" name="zonaName{{i}}" />
+                    <button (click)="eliminarZona(i)">✕</button>
+                    <div (mousedown)="iniciarResize($event, i)" class="zona-resize"></div>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Audio y Video -->
+        <ng-container *ngIf="pregunta.tipo === 'audio-video' && pregunta.contenido">
+            <p>
+                <strong>{{ i + 1 }}. {{ $any(pregunta.contenido).enunciado }}</strong>
+            </p>
+
+            <!-- Reproductor de YouTube -->
+            <div *ngIf="$any(pregunta.contenido).url" class="video-container">
+                <iframe width="560" height="315"
+                    [src]="'https://www.youtube.com/embed/' + $any(pregunta.contenido).url | safeUrl" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <br>
+
+            <!-- Respuesta -->
+            <div class="respuesta-video">
+                <label>Tu respuesta:</label><br>
+                <textarea  placeholder="Escribe tu respuesta aquí" class="questionText">
+    </textarea>
+            </div>
+        </ng-container>
+
+    </div>
+
+</div>
+
+<button class="floating-btn" (click)="evaBack()">
+    ⬅
+</button>
+
+<footer></footer>

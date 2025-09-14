@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+.logo {
+    width: 400px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+    border-radius: 15px;
+}
+
+.blockEva {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.eva1 {
+    width: 30%;
+    text-align: right;
+    margin-right: 15px;
+}
+
+.eva2 {
+    width: 70%;
+}
+
+.inputEva {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 90%;
+    height: 17px;
+    font-size: 17px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.selectEva {
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    border: 1.5px solid white;
+    color: #457F6E;
+    font-family: 'Questrial', sans-serif;
+    text-align: center;
+    width: 90%;
+    height: 25px;
+    font-size: 17px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.evaText {
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    font-size: 20px;
+}
+
+.questionsTitle {
+    color: white;
+    text-shadow: 3px 3px 5px #457F6E;
+    font-size: 40px;
+    text-align: center;
+}
+
+.blockButton,
+.textQuestions {
+    text-align: center;
+}
+
+.deleteBlock {
+    text-align: right;
+}
+
+.blockButton2 {
+    text-align: right;
+    margin-right: 15px;
+}
+
+.addButton {
+    margin-top: 20px;
+    width: 15%;
+    height: 35px;
+    border-radius: 10px;
+    border-width: 2px;
+    color: white;
+    font-family: 'Questrial', sans-serif;
+    border: 1.5px solid #457F6E;
+    background-color: #457F6E;
+    font-size: 16px;
+    cursor: grabbing;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.addButton:hover {
+    background-color: white;
+    color: #457F6E;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.questionsBlock {
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+footer {
+    height: 30px;
+}
+
+.floating-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: #457F6E;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+    z-index: 1000;
+}
+
+.floating-btn:hover {
+    background-color: white;
+    color: #457F6E;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.createdBlock {
+    border: 1.5px solid white;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: grab;
+    box-shadow: 0 3px 6px 0 white, 0 3px 10px 0 #457F6E;
+}
+
+.createdBlock:hover {
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 black;
+}
+
+.questionNum {
+    color: #FFFFFF;
+    text-shadow: 3px 3px 5px #457F6E;
+}
+
+.tabla-emparejamiento {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.tabla-emparejamiento th,
+.tabla-emparejamiento td {
+    border: 1px solid #FFFFFF;
+    padding: 8px;
+    text-align: left;
+}
+
+.tabla-emparejamiento th {
+    background-color: #457F6E;
+    font-weight: bold;
+}
+
+.imagen-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.imagen-base {
+    max-width: 600px;
+    /* ancho máximo controlado */
+    width: 100%;
+    /* ocupa todo el espacio posible hasta 600px */
+    height: auto;
+    /* mantiene la proporción */
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    /* centrar la imagen */
+    box-shadow: 0 6px 9px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+
+.zona {
+    position: absolute;
+    border: 2px dashed red;
+    background-color: rgba(255, 0, 0, 0.25);
+    pointer-events: none;
+    /* solo visualización */
+}
+
+.zona .label {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.deleteBtn {
+    margin-top: 5px;
+    width: 10%;
+    height: 25px;
+    border-radius: 10px;
+    border-width: 2px;
+    color: red;
+    font-family: 'Questrial', sans-serif;
+    border: 1.5px solid white;
+    background-color: white;
+    font-size: 16px;
+    cursor: grabbing;
+    box-shadow: 0 3px 6px 0 #457F6E, 0 3px 10px 0 white;
+}
+
+.deleteBtn:hover {
+    background-color: red;
+    color: white;
+    border: 1.5px solid white;
+    box-shadow: 0 6px 9px 0 white, 0 3px 10px 0 red;
+}
+
+.loadMessage {
+    color: rgb(54, 51, 51);
+    text-shadow: 3px 3px 5px #5F8B4C;
+    font-size: 17px;
+    text-align: center;
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    .deleteBtn {
+        width: 15%;
+    }
+}
+
+@media (max-width: 767px) {
+    .logo {
+        width: 70%;
+    }
+
+    .eva1 {
+        width: 50%;
+    }
+
+    .eva2 {
+        width: 50%;
+    }
+
+    .evaText {
+        font-size: 17px;
+    }
+
+    .addButton {
+        width: 40%;
+    }
+
+    .deleteBtn {
+        width: 30%;
+    }
+
+}

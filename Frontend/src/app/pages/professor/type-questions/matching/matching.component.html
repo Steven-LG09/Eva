@@ -1,0 +1,14 @@
+<form class="multipleSelection" [formGroup]="matchForm">
+    <label class="labelQuestion">Enunciado:</label>
+    <input class="questionText" type="text" formControlName="enunciado" placeholder="Ej: Relaciona cada concepto con su definición">
+
+    <div formArrayName="pares">
+        <div *ngFor="let par of pares.controls; let i = index" [formGroupName]="i">
+            <input class="questionText2" type="text" formControlName="izquierda" placeholder="Lado A (Ej: Concepto)">
+            <input class="questionText2" type="text" formControlName="derecha" placeholder="Lado B (Ej: Definición)">
+            <button class="buttonDelete" type="button" (click)="eliminarPar(i)">❌</button>
+        </div>
+    </div>
+
+    <button class="addOption" type="button" (click)="agregarPar()">Agregar par</button>
+</form>
