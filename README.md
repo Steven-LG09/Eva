@@ -43,3 +43,29 @@ An interactive **evaluation platform** designed to help **teachers create and ma
 
 ## 📦  
 **“Empowering education through smart evaluations.”**
+
+---
+
+## Interface Images
+
+![Alt text](Interface_Images/image1.png)
+
+![Alt text](Interface_Images/image2.png)
+
+![Alt text](Interface_Images/image3.png)
+
+![Alt text](Interface_Images/image4.png)
+
+![Alt text](Interface_Images/image5.png)
+
+![Alt text](Interface_Images/image6.png)
+
+![Alt text](Interface_Images/image7.png)
+
+![Alt text](Interface_Images/image8.png)
+
+![Alt text](Interface_Images/image9.png)
+
+![Alt text](Interface_Images/image10.png)
+
+![Alt text](Interface_Images/image11.png)
